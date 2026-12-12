@@ -2,8 +2,8 @@ function calcula() {
   var casella1 = document.getElementById("valor");
   var casella2 = document.getElementById("valor2");
   var venta =casella1.value;
-  var retorno =  casella2.valor2;
-  var tipo = CalculaTipo(venta, retorno);
+  var retorno =  casella2.value;
+  var tipo = calculaTipo(venta, retorno);
   var resultat;
 
 switch (tipo) {
@@ -34,7 +34,7 @@ casella3.value= resultat;
 
 }
 
-function CalculaTipo(venta, retorno)
+function calculaTipo(venta, retorno)
 {
   var factor = 0;
   var resultat= 0;
@@ -45,7 +45,7 @@ function CalculaTipo(venta, retorno)
 
 if(venta >= 500)
 {
-  if(factor =100)
+  if(factor === 100)
   {
     resultat = 5;
   }
@@ -53,7 +53,7 @@ if(venta >= 500)
   {
     resultat = 4;
   }
-  else if(factor=0)
+  else if(factor === 0)
   {
     resultat = 0;
   }
@@ -73,6 +73,10 @@ else
       resultat = 2;
     }
 }
-  return result;
+  return resultat;
 }
-  
+
+// Solo se exporta cuando existe "module" (Node/Jest); en el navegador no existe y daría error
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { calculaTipo };
+}
